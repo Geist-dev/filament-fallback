@@ -1,0 +1,12 @@
+{
+  "name": "@geist-dev/filament-fallback",
+  "version": "1.0.0",
+  "description": "Replan single-material 3D-print batches when spool weight estimates are wrong.",
+  "license": "MIT",
+  "main": "src/engine.js",
+  "files": ["src", "examples", "README.md", "LICENSE"],
+  "engines": {"node": ">=20"},
+  "scripts": {"test": "node --test tests/engine.test.cjs"},
+  "repository": {"type":"git","url":"https://github.com/Geist-dev/filament-fallback.git"},
+  "homepage":"https://geist-dev.github.io/filament-fallback/"
+}

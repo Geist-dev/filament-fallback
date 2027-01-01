@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="See which 3D printing spools are critical to a complete batch; test uncertainty with exact reassignment. Runs locally, no account.">
+<title>Filament Fallback · Print with a plan B</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="src/engine.js"></script>
+<script defer src="src/example.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="wrap mast"><div class="brand"><img src="icon.svg" alt="" width="42" height="42"><span>FILAMENT<span class="accent"> / </span>FALLBACK</span></div><div class="mastlinks"><a href="https://github.com/Geist-dev/filament-fallback">Source on GitHub ↗</a><span class="pill">LOCAL · v1.0</span></div></header>
+<main class="wrap">
+<section class="hero"><div><p class="eyebrow">MATERIAL PLANNING / 01</p><h1>Print with<br><em>a plan B.</em></h1><p class="lead">Your queue fits on paper. What if the spool is lighter than you thought?</p><p class="sub">Compare a fixed assignment with the freedom to replan. Test one uncertain spool at a time, then all at once. No spool changes mid-job.</p></div><aside class="guide"><span class="eyebrow">THE RULE</span><strong>One whole job.<br>One compatible spool.</strong><p>Enter net filament weight, reserve and possible measurement loss. Round available grams down and expected use up. Profiles are exact, user-defined compatibility labels.</p><span class="stamp">01 / SET UP &nbsp; → &nbsp; 02 / STRESS TEST</span></aside></section>
+<form id="setup" novalidate>
+<section class="section"><div class="sectionhead"><div><span class="eyebrow">01A / AVAILABLE MATERIAL</span><h2>Spool shelf</h2></div><button type="button" class="secondary" id="add-spool">+ Add spool</button></div><p class="hint">Net excludes the empty reel. Reserve is never allocated. Uncertainty is the possible additional loss of usable mass.</p><div class="table-wrap"><table class="edit-table"><thead><tr><th>Spool ID</th><th>Compatibility profile</th><th>Net (g)</th><th>Reserve (g)</th><th>Uncertainty (g)</th><th><span class="sr">Remove</span></th></tr></thead><tbody id="spool-rows"></tbody></table></div></section>
+<section class="section"><div class="sectionhead"><div><span class="eyebrow">01B / WHOLE PRINT JOBS</span><h2>Print queue</h2></div><button type="button" class="secondary" id="add-job">+ Add job</button></div><p class="hint">Enter single-material jobs from your slicer. Add startup, purge or other expected use only if not already included in the estimate.</p><div class="table-wrap"><table class="edit-table"><thead><tr><th>Job ID</th><th>Compatibility profile</th><th>Estimate (g)</th><th>Overhead (g)</th><th><span class="sr">Remove</span></th></tr></thead><tbody id="job-rows"></tbody></table></div></section>
+<div class="actions"><button type="submit" class="primary" id="calculate">Stress-test batch →</button><button type="button" class="secondary" id="reset">Reset example</button><button type="button" class="secondary" id="export-scenario">Save scenario</button><label class="secondary file-label">Load scenario<input type="file" id="import-scenario" accept=".json,application/json"></label></div>
+<p id="error" role="alert" hidden></p>
+</form>
+<section class="section results" id="results" aria-labelledby="results-title" hidden>
+<div class="sectionhead"><div><span class="eyebrow">02 / STRESS TEST</span><h2 id="results-title">Can the batch survive?</h2></div><button id="export-report" class="secondary" type="button">↓ JSON report</button></div>
+<div class="summary" aria-live="polite">
+<article class="metric" id="nominal-card"><span>Nominal batch</span><strong id="nominal"></strong><small id="nominal-detail"></small></article>
+<article class="metric" id="low-card"><span>All uncertainties together</span><strong id="low"></strong><small id="low-detail"></small></article>
+<article class="metric"><span>Search states</span><strong id="states"></strong><small>Bounded search; unknown is not a failure.</small></article>
+</div>
+<div id="profile-results" class="profile-results"></div>
+<div id="margins-wrap" hidden><div class="sectionhead subhead"><div><span class="eyebrow">03 / YOUR REPLAN ROOM</span><h3>How much could each spool lose?</h3></div></div><p class="hint">Blue = spare grams in the fixed nominal plan. Orange = additional loss proven recoverable by rearranging jobs. Gray hatch = exact limit not proven. Each row stresses <strong>only that spool</strong>; these allowances cannot be added together. Select a row to inspect a feasible reassignment at its proven limit.</p>
+<div id="margins" class="margins"></div></div>
+<div class="sectionhead subhead"><div><span class="eyebrow">04 / ASSIGNMENT WITNESS</span><h3 id="plan-title">Nominal allocation</h3></div><div class="plan-controls"><button type="button" class="secondary" id="show-nominal">Nominal</button><button type="button" class="secondary" id="show-low">All-low</button></div></div>
+<div id="plan" class="plan"></div>
+</section>
+<section class="footnote"><h3>Before you print</h3><p>This is a bounded integer-gram planning model, not printer control or a guarantee. A profile must include every compatibility constraint that matters (material, diameter, color, machine profile and condition). The tool models only complete single-material jobs, assessed before the batch starts; actual consumption, unusable tail, scale error and print failures can differ. Reweigh critical reels, check your slicer and reserve real margin. No network calls, accounts or tracking. <a href="https://github.com/Geist-dev/filament-fallback/blob/main/docs/article.md">Read the method ↗</a></p></section>
+</main><footer class="wrap">GEIST-DEV / OPEN SOURCE <span>MIT · built with AI assistance</span></footer>
+</body></html>
